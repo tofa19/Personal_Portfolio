@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toufique Ahamed | AI/ML Enthusiast & CSE Graduate Portfolio</title>
+  <meta name="description" content="Portfolio of Toufique Ahamed — CSE Graduate, AI/ML Enthusiast, Ethical AI researcher, and IoT builder from Dhaka, Bangladesh." />
+  <meta name="keywords" content="Toufique Ahamed, AI, Machine Learning Enthusiast, Ethical AI, IoT, Portfolio, CSE, Bangladesh" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Particle Canvas Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-text">TA<span class="logo-dot">.</span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="aiChatBtn" class="ai-btn" title="Chat with AI">
+          <span class="ai-pulse"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/><path d="M8 12h8M12 8v8"/></svg>
+          AI Chat
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for opportunities
+      </div>
+      <h1 class="hero-title">
+        <span class="greeting">Hello, I'm</span>
+        <span class="name-highlight">Toufique<br>Ahamed</span>
+      </h1>
+      <div class="hero-roles">
+        <span class="role-prefix">I explore</span>
+        <span class="role-text" id="roleText"></span>
+        <span class="cursor-blink">|</span>
+      </div>
+      <p class="hero-description">
+        CSE Graduate & <span class="highlight-text">AI/ML Enthusiast</span> passionate about Ethical AI, 
+        IoT systems, and technology that makes a real-world difference.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="18">0</span>+
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num stat-gpa">3.83</span>
+          <span class="stat-label">CGPA</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="4">0</span>+
+          <span class="stat-label">Tech Domains</span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">
+          <span>View Projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="Toufique Ahamed's Resume.pdf" download class="btn btn-primary" style="background: linear-gradient(135deg, var(--clr-gold), #d97706); color: #000; box-shadow: 0 4px 20px rgba(245,158,11,0.4);">
+          <span>Download CV</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+        <a href="https://github.com/tofa19" target="_blank" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-container">
+        <div class="avatar-ring ring-1"></div>
+        <div class="avatar-ring ring-2"></div>
+        <div class="avatar-ring ring-3"></div>
+        <div class="avatar-photo-wrap">
+          <img src="toufique_original.png" alt="Toufique Ahamed" class="avatar-photo" />
+          <div class="avatar-glow"></div>
+          <div class="avatar-scan-line"></div>
+        </div>
+        <!-- floating tech badges -->
+        <div class="tech-badge badge-python">Python</div>
+        <div class="tech-badge badge-ai">AI/ML</div>
+        <div class="tech-badge badge-iot">IoT</div>
+        <div class="tech-badge badge-ethical">Ethical AI</div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">The Story Behind the Code</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="about-lead">
+          I'm a Computer Science and Engineering graduate from <strong>Daffodil International University</strong>, 
+          with a genuine passion for <em>Ethical Artificial Intelligence</em> and its real-world impact.
+          </p>
+          <p>
+            My undergraduate thesis tackled a critical AI challenge — <em>algorithmic bias in recruitment systems</em>. 
+            I explored how SHAP and Fairlearn can help build recruitment tools that are fair and explainable.
+          </p>
+          <p>
+            As an <em>AI/ML Enthusiast</em>, I love learning, experimenting and building — from IoT projects 
+            with ESP32, to web projects and exploring machine learning concepts. 
+            I believe the best learners <em>build, break, and rebuild</em> — and that's exactly my philosophy.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-card">
+              <div class="highlight-icon">🧠</div>
+              <div>
+                <strong>AI/ML Enthusiast</strong>
+                <span>Ethical AI & Bias-free systems</span>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">📡</div>
+              <div>
+                <strong>IoT & Web Builder</strong>
+                <span>ESP32, Arduino & Web Projects</span>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-icon">🎓</div>
+              <div>
+                <strong>Merit Scholar</strong>
+                <span>5.0 GPA in SSC & HSC exams</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-info">
+          <div class="info-card glass-card">
+            <h3>Quick Info</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-icon">📍</span>
+                <span>Dhaka, Bangladesh</span>
+              </li>
+              <li>
+                <span class="info-icon">🎓</span>
+                <span>BSc CSE — Daffodil International University</span>
+              </li>
+              <li>
+                <span class="info-icon">📊</span>
+                <span>GPA: 3.83 / 4.00</span>
+              </li>
+              <li>
+                <span class="info-icon">📧</span>
+                <span>toufiqueahamed12@gmail.com</span>
+              </li>
+              <li>
+                <span class="info-icon">📱</span>
+                <span>+880 1328925633</span>
+              </li>
+              <li>
+                <span class="info-icon">💼</span>
+                <span>Open to Research & Industry Roles</span>
+              </li>
+            </ul>
+            <div class="social-links">
+              <a href="https://github.com/tofa19" target="_blank" class="social-btn" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/toufique-ahamed-71402a312" target="_blank" class="social-btn" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/toufique4980" target="_blank" class="social-btn" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills-section section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Technical Arsenal</span>
+        <h2 class="section-title">Skills & Knowledge</h2>
+        <p class="section-subtitle">Technologies I've learned and explored across AI, Web, IoT & Systems</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category glass-card">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon ai-icon">🧠</div>
+            <h3>AI & ML Exploration</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Python</span>
+            <span class="skill-tag primary">Scikit-learn</span>
+            <span class="skill-tag primary">TensorFlow</span>
+            <span class="skill-tag secondary">SHAP</span>
+            <span class="skill-tag secondary">Fairlearn</span>
+            <span class="skill-tag secondary">Random Forest</span>
+            <span class="skill-tag secondary">XGBoost</span>
+            <span class="skill-tag secondary">KNN / SVC</span>
+            <span class="skill-tag accent">NLP</span>
+            <span class="skill-tag accent">Data Mining</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <span>Python</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <span>ML Concepts & Experimentation</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="74"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <span>Ethical AI / Fairness Analysis</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon web-icon">🌐</div>
+            <h3>Web Development</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">HTML5</span>
+            <span class="skill-tag primary">CSS3</span>
+            <span class="skill-tag primary">JavaScript</span>
+            <span class="skill-tag secondary">PHP</span>
+            <span class="skill-tag secondary">Django</span>
+            <span class="skill-tag accent">Responsive Design</span>
+            <span class="skill-tag accent">REST APIs</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <span>HTML/CSS/JS</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <span>Backend (PHP/Django)</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon sys-icon">⚙️</div>
+            <h3>Programming & CS Fundamentals</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">C / C++</span>
+            <span class="skill-tag primary">Java</span>
+            <span class="skill-tag secondary">Data Structures</span>
+            <span class="skill-tag secondary">Algorithms</span>
+            <span class="skill-tag accent">OOP</span>
+            <span class="skill-tag accent">Compiler Theory</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <span>C / C++ / Java</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <span>Data Structures & Algorithms</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category glass-card">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon iot-icon">📡</div>
+            <h3>IoT & Embedded</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">ESP32</span>
+            <span class="skill-tag primary">Arduino</span>
+            <span class="skill-tag secondary">IR Sensors</span>
+            <span class="skill-tag secondary">Servo Motors</span>
+            <span class="skill-tag accent">Real-time Systems</span>
+            <span class="skill-tag accent">Hardware Integration</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <span>IoT / Embedded</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <span>Hardware Programming</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="74"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">From AI research to IoT hardware — here's what I've built</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="ai">AI / ML</button>
+        <button class="filter-tab" data-filter="web">Web</button>
+        <button class="filter-tab" data-filter="systems">Systems</button>
+        <button class="filter-tab" data-filter="iot">IoT</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- Project 1: Ethical AI -->
+        <div class="project-card glass-card featured" data-category="ai">
+          <div class="project-badge">🏆 Thesis Project</div>
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#6366f1,#8b5cf6);">🤖</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/ethical-ai" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Ethical AI in Recruitment</h3>
+          <p class="project-desc">
+            Undergraduate thesis — built a fair, explainable AI recruitment system. Detected and mitigated algorithmic bias using SHAP interpretability and Fairlearn fairness constraints.
+          </p>
+          <div class="project-tech">
+            <span>Python</span><span>TensorFlow</span><span>Scikit-learn</span><span>SHAP</span><span>Fairlearn</span>
+          </div>
+          <div class="project-outcomes">
+            <div class="outcome">✅ Bias detection & mitigation framework</div>
+            <div class="outcome">✅ Model explainability via SHAP values</div>
+            <div class="outcome">✅ Comparative ML algorithm analysis</div>
+          </div>
+        </div>
+
+        <!-- Project 2: Music Genre Classification -->
+        <div class="project-card glass-card" data-category="ai">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#ec4899,#f43f5e);">🎵</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/DMML-Project" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Music Genre Classification</h3>
+          <p class="project-desc">
+            ML project comparing Random Forest, KNN, XGBoost, and SVC for audio classification. Achieved high accuracy through feature engineering on large audio datasets.
+          </p>
+          <div class="project-tech">
+            <span>Python</span><span>Jupyter</span><span>Random Forest</span><span>XGBoost</span><span>KNN</span>
+          </div>
+          <div class="project-outcomes">
+            <div class="outcome">✅ Multi-algorithm comparison study</div>
+            <div class="outcome">✅ Hyperparameter optimization</div>
+          </div>
+        </div>
+
+        <!-- Project 3: MiniLang Compiler -->
+        <div class="project-card glass-card" data-category="systems">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#f59e0b,#d97706);">⚙️</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/miniCompiler" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">MiniLang Compiler</h3>
+          <p class="project-desc">
+            Built a fully functional mini programming language compiler with Flex & Bison. Implemented an Abstract Syntax Tree (AST) and Symbol Table for efficient memory management.
+          </p>
+          <div class="project-tech">
+            <span>C</span><span>Flex</span><span>Bison</span><span>AST</span><span>Symbol Table</span>
+          </div>
+          <div class="project-outcomes">
+            <div class="outcome">✅ Lexical analysis & parsing</div>
+            <div class="outcome">✅ AST + Symbol Table implementation</div>
+          </div>
+        </div>
+
+        <!-- Project 4: Smart Parking IoT -->
+        <div class="project-card glass-card" data-category="iot">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#10b981,#059669);">🅿️</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/smart_Parking_IoT" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Smart Parking IoT System</h3>
+          <p class="project-desc">
+            Real-time smart parking system using ESP32 and IR sensors. Automated gate control with servo motors and centralized monitoring dashboard.
+          </p>
+          <div class="project-tech">
+            <span>ESP32</span><span>C++</span><span>IR Sensors</span><span>Servo Motors</span><span>IoT</span>
+          </div>
+          <div class="project-outcomes">
+            <div class="outcome">✅ Real-time availability monitoring</div>
+            <div class="outcome">✅ Automated gate control system</div>
+          </div>
+        </div>
+
+        <!-- Project 5: Capture the King -->
+        <div class="project-card glass-card" data-category="systems">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#06b6d4,#0891b2);">♚</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/Python_game" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Capture the King — Board Game</h3>
+          <p class="project-desc">
+            A strategic Python board game where players capture the opponent's king. Features game logic, turn management, and interactive gameplay.
+          </p>
+          <div class="project-tech">
+            <span>Python</span><span>Game Logic</span><span>OOP</span>
+          </div>
+        </div>
+
+        <!-- Project 6: FitFusion Gym -->
+        <div class="project-card glass-card" data-category="web">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#f97316,#ea580c);">💪</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/FitFusion-Gym" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">FitFusion Gym Website</h3>
+          <p class="project-desc">
+            A modern, responsive gym website built with JavaScript. Features membership plans, workout schedules, and interactive UI components.
+          </p>
+          <div class="project-tech">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Project 7: Hospital Management -->
+        <div class="project-card glass-card" data-category="web">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#ef4444,#dc2626);">🏥</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/Hospital-Management-System" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Hospital Management System</h3>
+          <p class="project-desc">
+            Web-based hospital management system built in HTML. Manages patient records, appointments, and staff administration.
+          </p>
+          <div class="project-tech">
+            <span>HTML</span><span>CSS</span><span>Web App</span>
+          </div>
+        </div>
+
+        <!-- Project 8: Matrimonial Bio Generator -->
+        <div class="project-card glass-card" data-category="web">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg,#a855f7,#7c3aed);">💍</div>
+            <div class="project-links">
+              <a href="https://github.com/tofa19/Biodata-form" target="_blank" class="project-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Matrimonial Bio Generator</h3>
+          <p class="project-desc">
+            Dynamic web form to generate professional matrimonial biodata. Clean, printable output with all required fields.
+          </p>
+          <div class="project-tech">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="github-cta">
+        <a href="https://github.com/tofa19?tab=repositories" target="_blank" class="btn btn-outline">
+          View All 18 Repositories on GitHub
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="education-section section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Academic Journey</span>
+        <h2 class="section-title">Education & Achievements</h2>
+      </div>
+      <div class="education-timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot active"></div>
+          <div class="timeline-content glass-card">
+            <div class="edu-header">
+              <div class="edu-icon">🎓</div>
+              <div>
+                <h3>Bachelor of Science in Computer Science & Engineering</h3>
+                <span class="edu-institution">Daffodil International University (DIU)</span>
+              </div>
+              <div class="edu-gpa">
+                <span class="gpa-value">3.83</span>
+                <span class="gpa-max">/ 4.00</span>
+              </div>
+            </div>
+            <div class="edu-period">January 2022 — December 2025 · Dhaka, Bangladesh</div>
+            <div class="edu-highlights">
+              <span class="edu-tag">Thesis: Ethical AI in Recruitment</span>
+              <span class="edu-tag">Machine Learning</span>
+              <span class="edu-tag">Compiler Design</span>
+              <span class="edu-tag">IoT Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot merit"></div>
+          <div class="timeline-content glass-card">
+            <div class="edu-header">
+              <div class="edu-icon">🏫</div>
+              <div>
+                <h3>Higher Secondary School Certificate (HSC)</h3>
+                <span class="edu-institution">Adamjee Cantonment College</span>
+              </div>
+              <div class="edu-gpa">
+                <span class="gpa-value">5.00</span>
+                <span class="gpa-max">/ 5.00</span>
+              </div>
+            </div>
+            <div class="edu-period">July 2017 — June 2019</div>
+            <div class="edu-highlights">
+              <span class="edu-tag golden">🏅 Merit Scholarship — Dhaka Division</span>
+              <span class="edu-tag">Perfect GPA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot merit"></div>
+          <div class="timeline-content glass-card">
+            <div class="edu-header">
+              <div class="edu-icon">🏫</div>
+              <div>
+                <h3>Secondary School Certificate (SSC)</h3>
+                <span class="edu-institution">Safiuddin Sarker Academy & College</span>
+              </div>
+              <div class="edu-gpa">
+                <span class="gpa-value">5.00</span>
+                <span class="gpa-max">/ 5.00</span>
+              </div>
+            </div>
+            <div class="edu-period">January 2015 — June 2017</div>
+            <div class="edu-highlights">
+              <span class="edu-tag golden">🏅 Merit Scholarship — Dhaka Division</span>
+              <span class="edu-tag">Perfect GPA</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Achievements -->
+      <div class="achievements-grid">
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">🏆</div>
+          <h4>Merit Scholar × 2</h4>
+          <p>Awarded General Scholarships in both SSC and HSC examinations, Dhaka Division</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">🤖</div>
+          <h4>Ethical AI Thesis</h4>
+          <p>Researched and built a bias-detection framework for AI recruitment using Fairlearn & SHAP for my BSc thesis</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">📡</div>
+          <h4>IoT Builder</h4>
+          <p>Designed and implemented a Smart Parking System with ESP32 for real-time slot monitoring as an academic project</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">💻</div>
+          <h4>CS Learner & Builder</h4>
+          <p>Built 18+ projects across AI/ML, web development, IoT, and Python while pursuing my CSE degree</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Let's Build Something Together</h2>
+        <p class="section-subtitle">Whether it's research collaboration, a project, or just a chat about AI — I'd love to connect.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item glass-card">
+            <div class="contact-icon">📧</div>
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:toufiqueahamed12@gmail.com" class="contact-value">toufiqueahamed12@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item glass-card">
+            <div class="contact-icon">📱</div>
+            <div>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+8801328925633" class="contact-value">+880 1328925633</a>
+            </div>
+          </div>
+          <div class="contact-item glass-card">
+            <div class="contact-icon">📍</div>
+            <div>
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Dhaka, Bangladesh</span>
+            </div>
+          </div>
+          <div class="contact-item glass-card">
+            <div class="contact-icon">💼</div>
+            <div>
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/toufique-ahamed-71402a312" target="_blank" class="contact-value">toufique-ahamed-71402a312</a>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form glass-card" id="contactForm" novalidate>
+          <h3>Send a Message</h3>
+          <div class="form-group">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" placeholder="Research Collaboration / Job Opportunity" />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="sendBtn">
+            <span>Send Message</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+          <div class="form-success" id="formSuccess" style="display:none;">
+            ✅ Thank you! Your message has been received.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-text">TA<span class="logo-dot">.</span></span>
+          <p>Toufique Ahamed — AI/ML Enthusiast & CSE Graduate</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/tofa19" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/toufique-ahamed-71402a312" target="_blank">LinkedIn</a>
+          <a href="https://www.facebook.com/toufique4980" target="_blank">Facebook</a>
+          <a href="mailto:toufiqueahamed12@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Toufique Ahamed. Crafted with ❤️ and AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Chat Widget -->
+  <div class="ai-chat-container" id="aiChatContainer">
+    <div class="ai-chat-header">
+      <div class="ai-avatar">
+        <span>🤖</span>
+      </div>
+      <div>
+        <h4>AI Portfolio Assistant</h4>
+        <span class="ai-status">Online — Ask me anything!</span>
+      </div>
+      <button class="ai-close-btn" id="aiCloseBtn">✕</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="ai-message bot-message">
+        <div class="bot-avatar">🤖</div>
+        <div class="message-bubble">
+          Hi! I'm Toufique's AI Portfolio Assistant. I can answer questions about his skills, projects, education, and experience. What would you like to know? 😊
+        </div>
+      </div>
+      <div class="quick-questions">
+        <button class="quick-q" data-q="What are Toufique's main skills?">Main Skills</button>
+        <button class="quick-q" data-q="Tell me about the Ethical AI thesis project">Thesis Project</button>
+        <button class="quick-q" data-q="What is Toufique's educational background?">Education</button>
+        <button class="quick-q" data-q="What IoT projects has Toufique built?">IoT Projects</button>
+        <button class="quick-q" data-q="How can I contact Toufique?">Contact Info</button>
+      </div>
+    </div>
+    <div class="ai-chat-input">
+      <input type="text" id="aiInputField" placeholder="Ask about skills, projects, education..." />
+      <button id="aiSendBtn" class="ai-send-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
